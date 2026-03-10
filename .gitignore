@@ -1,0 +1,8 @@
+.DS_Store
+.pytest_cache/
+.benchmark-workdir/
+.workdir/
+.vscode/
+__pycache__/
+*.py[cod]
+*.egg-info/

@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      LORA_PIPELINE_GPU_COUNT: 2
+      LORA_PIPELINE_WORK_DIR: /app/.workdir
+    volumes:
+      - ./.workdir:/app/.workdir
+
+  # Production example:
+  # worker:
+  #   image: lora-pipeline:latest
+  #   environment:
+  #     LORA_PIPELINE_GPU_COUNT: 4
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - capabilities: [gpu]
